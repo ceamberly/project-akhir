@@ -1,6 +1,6 @@
-
 <?php
 
+use App\Http\Controllers\FoodListingController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,6 +17,8 @@ Route::get('/dashboard', function () {
 })->middleware('auth')->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+
+    // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])
         ->name('profile.edit');
 
@@ -25,6 +27,17 @@ Route::middleware('auth')->group(function () {
 
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
+
+    // Food Listings
+    Route::get('/food-listings', [FoodListingController::class, 'index'])
+        ->name('food-listings.index');
+
+    Route::get('/food-listings/create', [FoodListingController::class, 'create'])
+        ->name('food-listings.create');
+
+    Route::post('/food-listings', [FoodListingController::class, 'store'])
+        ->name('food-listings.store');
+
 });
 
 require __DIR__.'/auth.php';
