@@ -7,7 +7,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
@@ -249,7 +251,9 @@
             overflow: hidden;
         }
 
-        .fr-banner-text { max-width: 560px; }
+        .fr-banner-text {
+            max-width: 560px;
+        }
 
         .fr-banner h2 {
             font-size: 21px;
@@ -409,17 +413,39 @@
             font-size: 11px;
         }
 
+        /* TABLET */
         @media (max-width: 1000px) {
-            .fr-sidebar { width: 215px; }
-            .fr-topbar { padding: 0 25px; }
-            .fr-content { padding: 28px 25px; }
-            .fr-bottom-grid { grid-template-columns: 1fr; }
+            .fr-sidebar {
+                width: 215px;
+            }
+
+            .fr-topbar {
+                padding: 0 25px;
+            }
+
+            .fr-content {
+                padding: 28px 25px;
+            }
+
+            .fr-bottom-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
+        /* MOBILE */
         @media (max-width: 700px) {
-            .fr-layout { flex-direction: column; }
-            .fr-sidebar { width: 100%; padding: 15px 16px; }
-            .fr-brand { padding: 0 4px 13px; }
+            .fr-layout {
+                flex-direction: column;
+            }
+
+            .fr-sidebar {
+                width: 100%;
+                padding: 15px 16px;
+            }
+
+            .fr-brand {
+                padding: 0 4px 13px;
+            }
 
             .fr-brand-mark {
                 width: 36px;
@@ -427,38 +453,92 @@
                 border-radius: 10px;
             }
 
-            .fr-brand-name { font-size: 17px; }
-
-            .fr-nav-label,
-            .fr-sidebar-bottom,
-            .fr-nav:not(.active) {
-                display: none;
+            .fr-brand-name {
+                font-size: 17px;
             }
 
-            .fr-nav.active {
+            /* Semua menu sidebar tetap ditampilkan di HP */
+            .fr-nav-label {
+                padding: 8px 4px;
+            }
+
+            .fr-nav {
                 display: flex;
-                margin: 0;
+                margin-bottom: 4px;
                 padding: 10px;
             }
 
-            .fr-topbar { height: 62px; padding: 0 17px; }
-            .fr-content { padding: 24px 17px; }
-            .fr-welcome { flex-direction: column; margin-bottom: 21px; }
-            .fr-title { font-size: 26px; }
-            .fr-date { font-size: 11px; }
-            .fr-banner { padding: 22px; }
-            .fr-banner h2 { font-size: 18px; }
-            .fr-banner-art { font-size: 40px; padding: 0; }
-            .fr-stat-grid { grid-template-columns: 1fr; gap: 11px; }
-            .fr-stat { min-height: auto; padding: 17px; }
-            .fr-stat-top { margin-bottom: 12px; }
-            .fr-stat-value { font-size: 23px; }
-            .fr-panel { padding: 17px; }
+            .fr-sidebar-bottom {
+                margin-top: 15px;
+                padding-top: 10px;
+            }
+
+            .fr-topbar {
+                height: 62px;
+                padding: 0 17px;
+            }
+
+            .fr-content {
+                padding: 24px 17px;
+            }
+
+            .fr-welcome {
+                flex-direction: column;
+                margin-bottom: 21px;
+            }
+
+            .fr-title {
+                font-size: 26px;
+            }
+
+            .fr-date {
+                font-size: 11px;
+            }
+
+            .fr-banner {
+                padding: 22px;
+            }
+
+            .fr-banner h2 {
+                font-size: 18px;
+            }
+
+            .fr-banner-art {
+                font-size: 40px;
+                padding: 0;
+            }
+
+            .fr-stat-grid {
+                grid-template-columns: 1fr;
+                gap: 11px;
+            }
+
+            .fr-stat {
+                min-height: auto;
+                padding: 17px;
+            }
+
+            .fr-stat-top {
+                margin-bottom: 12px;
+            }
+
+            .fr-stat-value {
+                font-size: 23px;
+            }
+
+            .fr-panel {
+                padding: 17px;
+            }
         }
 
         @media (max-width: 390px) {
-            .fr-banner-art { display: none; }
-            .fr-top-user { gap: 8px; }
+            .fr-banner-art {
+                display: none;
+            }
+
+            .fr-top-user {
+                gap: 8px;
+            }
         }
     </style>
 </head>
@@ -469,13 +549,11 @@
         $name = $user->name ?? 'Pengguna';
         $role = $user->role ?? 'recipient';
         $initial = strtoupper(substr($name, 0, 1));
-
-        $isAdmin = $role === 'admin';
-        $isMerchant = $role === 'merchant';
-        $isRecipient = $role === 'recipient';
     @endphp
 
     <div class="fr-layout">
+
+        <!-- SIDEBAR -->
         <aside class="fr-sidebar">
 
             <div class="fr-brand">
@@ -488,29 +566,34 @@
 
             <div class="fr-nav-label">MENU UTAMA</div>
 
-            <a href="{{ route('dashboard') }}" class="fr-nav active">
+            <a href="{{ route('dashboard') }}"
+               class="fr-nav {{ request()->routeIs('dashboard') ? 'active' : '' }}">
                 <span class="fr-nav-icon">⌂</span>
                 Overview
             </a>
 
-            <a href="{{ route('food-listings.index') }}" class="fr-nav">
+            <a href="{{ route('food-listings.index') }}"
+               class="fr-nav {{ request()->routeIs('food-listings.*') ? 'active' : '' }}">
                 <span class="fr-nav-icon">♧</span>
                 Food Listings
             </a>
 
-            <a href="#" class="fr-nav">
+            <a href="{{ route('my-claims.index') }}"
+               class="fr-nav {{ request()->routeIs('my-claims.*') ? 'active' : '' }}">
                 <span class="fr-nav-icon">⇄</span>
                 My Claims
             </a>
 
-            <a href="#" class="fr-nav">
+            <a href="#"
+               class="fr-nav">
                 <span class="fr-nav-icon">♡</span>
                 Impact
             </a>
 
             <div class="fr-nav-label">ACCOUNT</div>
 
-            <a href="{{ route('profile.edit') }}" class="fr-nav">
+            <a href="{{ route('profile.edit') }}"
+               class="fr-nav {{ request()->routeIs('profile.*') ? 'active' : '' }}">
                 <span class="fr-nav-icon">⚙</span>
                 Profile Settings
             </a>
@@ -532,14 +615,15 @@
             </div>
         </aside>
 
+        <!-- MAIN DASHBOARD -->
         <main class="fr-main">
 
             <header class="fr-topbar">
                 <div class="fr-breadcrumb">
                     FoodRescue /
-                    @if ($isAdmin)
+                    @if ($role === 'admin')
                         Admin Overview
-                    @elseif ($isMerchant)
+                    @elseif ($role === 'merchant')
                         Merchant Overview
                     @else
                         Overview
@@ -557,13 +641,13 @@
 
             <div class="fr-content">
 
-                {{-- WELCOME --}}
+                <!-- WELCOME SECTION -->
                 <section class="fr-welcome">
                     <div>
                         <div class="fr-eyebrow">
-                            @if ($isAdmin)
+                            @if ($role === 'admin')
                                 ADMINISTRATOR SPACE
-                            @elseif ($isMerchant)
+                            @elseif ($role === 'merchant')
                                 MERCHANT SPACE
                             @else
                                 YOUR FOODRESCUE SPACE
@@ -571,19 +655,19 @@
                         </div>
 
                         <h1 class="fr-title">
-                            @if ($isAdmin)
+                            @if ($role === 'admin')
                                 Welcome, Admin {{ $name }}.
-                            @elseif ($isMerchant)
-                                Welcome, {{ $name }}.
+                            @elseif ($role === 'merchant')
+                                Good day, {{ $name }}.
                             @else
                                 Good day, {{ $name }}.
                             @endif
                         </h1>
 
                         <p class="fr-description">
-                            @if ($isAdmin)
+                            @if ($role === 'admin')
                                 Manage the platform and monitor food rescue activities.
-                            @elseif ($isMerchant)
+                            @elseif ($role === 'merchant')
                                 Manage your surplus food and help reduce food waste.
                             @else
                                 Discover available food and make a difference today.
@@ -596,34 +680,34 @@
                     </div>
                 </section>
 
-                {{-- BANNER --}}
+                <!-- ROLE BANNER -->
                 <section class="fr-banner">
                     <div class="fr-banner-text">
-                        @if ($isAdmin)
+                        @if ($role === 'admin')
                             <h2>Keep FoodRescue running smoothly.</h2>
                             <p>
                                 Monitor listings, users, and rescue activity across
                                 the platform. Your oversight helps the community work better.
                             </p>
-                        @elseif ($isMerchant)
+                        @elseif ($role === 'merchant')
                             <h2>Give surplus food a second chance.</h2>
                             <p>
-                                Share food that is still good to eat and help make
-                                it available to people in your community.
+                                Share food that is still good to eat and help make it
+                                available to people in your community.
                             </p>
                         @else
                             <h2>Good food deserves a second chance.</h2>
                             <p>
-                                Find surplus food shared by local merchants, claim
-                                what you need, and help reduce food waste.
+                                Find surplus food shared by local merchants, claim what
+                                you need, and help reduce food waste.
                             </p>
                         @endif
                     </div>
 
                     <div class="fr-banner-art">
-                        @if ($isAdmin)
+                        @if ($role === 'admin')
                             🛡️
-                        @elseif ($isMerchant)
+                        @elseif ($role === 'merchant')
                             🥗
                         @else
                             🥬
@@ -631,12 +715,12 @@
                     </div>
                 </section>
 
-                {{-- STATISTICS --}}
+                <!-- STATISTICS -->
                 <section>
                     <h2 class="fr-section-heading">
-                        @if ($isAdmin)
+                        @if ($role === 'admin')
                             Platform Overview
-                        @elseif ($isMerchant)
+                        @elseif ($role === 'merchant')
                             Your Store Overview
                         @else
                             Your Overview
@@ -645,13 +729,12 @@
 
                     <div class="fr-stat-grid">
 
-                        {{-- STAT 1 --}}
                         <div class="fr-stat">
                             <div class="fr-stat-top">
                                 <div class="fr-stat-label">
-                                    @if ($isAdmin)
+                                    @if ($role === 'admin')
                                         Total Food Listings
-                                    @elseif ($isMerchant)
+                                    @elseif ($role === 'merchant')
                                         Your Food Listings
                                     @else
                                         Available Food
@@ -663,9 +746,9 @@
                             <div class="fr-stat-value">—</div>
 
                             <div class="fr-stat-note">
-                                @if ($isAdmin)
+                                @if ($role === 'admin')
                                     Platform listings
-                                @elseif ($isMerchant)
+                                @elseif ($role === 'merchant')
                                     Listings you have shared
                                 @else
                                     Food available to claim
@@ -673,13 +756,12 @@
                             </div>
                         </div>
 
-                        {{-- STAT 2 --}}
                         <div class="fr-stat">
                             <div class="fr-stat-top">
                                 <div class="fr-stat-label">
-                                    @if ($isAdmin)
+                                    @if ($role === 'admin')
                                         Total Claims
-                                    @elseif ($isMerchant)
+                                    @elseif ($role === 'merchant')
                                         Incoming Claims
                                     @else
                                         My Claims
@@ -691,9 +773,9 @@
                             <div class="fr-stat-value">—</div>
 
                             <div class="fr-stat-note">
-                                @if ($isAdmin)
+                                @if ($role === 'admin')
                                     Claims across the platform
-                                @elseif ($isMerchant)
+                                @elseif ($role === 'merchant')
                                     Claims on your food listings
                                 @else
                                     Your claim activity
@@ -701,13 +783,12 @@
                             </div>
                         </div>
 
-                        {{-- STAT 3 --}}
                         <div class="fr-stat">
                             <div class="fr-stat-top">
                                 <div class="fr-stat-label">
-                                    @if ($isAdmin)
+                                    @if ($role === 'admin')
                                         Food Rescued
-                                    @elseif ($isMerchant)
+                                    @elseif ($role === 'merchant')
                                         Food Donated
                                     @else
                                         Food Rescued
@@ -719,9 +800,9 @@
                             <div class="fr-stat-value">—</div>
 
                             <div class="fr-stat-note">
-                                @if ($isAdmin)
+                                @if ($role === 'admin')
                                     Community impact
-                                @elseif ($isMerchant)
+                                @elseif ($role === 'merchant')
                                     Your contribution
                                 @else
                                     Your community impact
@@ -732,16 +813,15 @@
                     </div>
                 </section>
 
-                {{-- BOTTOM PANELS --}}
+                <!-- BOTTOM CONTENT -->
                 <div class="fr-bottom-grid">
 
-                    {{-- ACTIVITY --}}
                     <section class="fr-panel">
                         <div class="fr-panel-heading">
                             <h3>
-                                @if ($isAdmin)
+                                @if ($role === 'admin')
                                     Platform Activity
-                                @elseif ($isMerchant)
+                                @elseif ($role === 'merchant')
                                     Listing & Claim Activity
                                 @else
                                     Recent Activity
@@ -753,13 +833,11 @@
                         <div class="fr-empty">
                             <div class="fr-empty-icon">⌁</div>
                             <div class="fr-empty-title">Nothing to show yet</div>
-
                             <div class="fr-empty-text">
-                                @if ($isAdmin)
+                                @if ($role === 'admin')
                                     Platform updates will appear here as activity is recorded.
-                                @elseif ($isMerchant)
-                                    Updates about your listings and incoming claims
-                                    will appear here.
+                                @elseif ($role === 'merchant')
+                                    Updates about your listings and incoming claims will appear here.
                                 @else
                                     Your claims and food rescue activity will appear here.
                                 @endif
@@ -767,13 +845,12 @@
                         </div>
                     </section>
 
-                    {{-- IMPACT --}}
                     <section class="fr-panel">
                         <div class="fr-panel-heading">
                             <h3>
-                                @if ($isAdmin)
+                                @if ($role === 'admin')
                                     Community Impact
-                                @elseif ($isMerchant)
+                                @elseif ($role === 'merchant')
                                     Your Contribution
                                 @else
                                     Your Impact
@@ -785,11 +862,10 @@
                         <div class="fr-empty">
                             <div class="fr-empty-icon">🌱</div>
                             <div class="fr-empty-title">Every rescue matters</div>
-
                             <div class="fr-empty-text">
-                                @if ($isAdmin)
+                                @if ($role === 'admin')
                                     Track the platform's progress in reducing food waste.
-                                @elseif ($isMerchant)
+                                @elseif ($role === 'merchant')
                                     Your shared surplus food can help someone in your community.
                                 @else
                                     Help reduce food waste and make surplus food more accessible.
@@ -807,7 +883,6 @@
 
                 </div>
 
-                {{-- FOOTER --}}
                 <footer class="fr-footer">
                     FoodRescue &copy; {{ date('Y') }} — Food worth saving.
                 </footer>
