@@ -78,20 +78,26 @@
             border-radius: 10px;
             text-decoration: none;
             font-weight: bold;
-            transition: 0.2s;
         }
 
         .add-btn:hover {
             background: #15803d;
-            transform: translateY(-2px);
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
         }
 
         .success-message {
             background: #dcfce7;
             color: #166534;
-            padding: 15px 20px;
-            border-radius: 10px;
-            margin-bottom: 25px;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
         }
 
         .food-grid {
@@ -109,7 +115,7 @@
         }
 
         .food-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-3px);
         }
 
         .food-image {
@@ -152,10 +158,6 @@
             margin-bottom: 18px;
         }
 
-        .food-info span {
-            color: #4b5563;
-        }
-
         .price {
             font-size: 20px;
             font-weight: bold;
@@ -171,6 +173,65 @@
             border-radius: 20px;
             font-size: 12px;
             font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .claim-form {
+            border-top: 1px solid #e5e7eb;
+            padding-top: 16px;
+            margin-top: 5px;
+        }
+
+        .claim-form label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin: 12px 0 7px;
+        }
+
+        .claim-form input,
+        .claim-form textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .claim-form textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .claim-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #166534;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .claim-btn:hover {
+            background: #15803d;
+        }
+
+        .claim-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .own-food {
+            background: #f3f4f6;
+            color: #6b7280;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 13px;
         }
 
         .empty-state {
@@ -186,13 +247,9 @@
             margin-bottom: 20px;
         }
 
-        .empty-state h2 {
-            margin-bottom: 12px;
-        }
-
         .empty-state p {
             color: #6b7280;
-            margin-bottom: 25px;
+            margin: 15px 0 25px;
         }
 
         .footer {
@@ -220,10 +277,6 @@
 
             .page-header h1 {
                 font-size: 25px;
-            }
-
-            .page-header {
-                align-items: flex-start;
             }
 
             .add-btn {
@@ -263,14 +316,47 @@
         </div>
 
         @if(session('success'))
-            <div class="success-message">
+            <div class="alert success-message">
                 {{ session('success') }}
+            </div>
+        @endif
+
+        @if(session('error'))
+            <div class="alert error-message">
+                {{ session('error') }}
+            </div>
+        @endif
+
+        @if($errors->any())
+            <div class="alert error-message">
+                <strong>Terjadi kesalahan:</strong>
+                <ul style="margin: 8px 0 0 20px;">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
             </div>
         @endif
 
         <div class="food-grid">
 
             @forelse($foodListings as $food)
+
+                @php
+                    $claimedQuantity = $food->claims()
+                        ->whereIn('status', ['pending', 'approved'])
+                        ->sum('quantity');
+
+                    $remainingQuantity = max(0, $food->quantity - $claimedQuantity);
+
+                    $isOwnFood = $food->user_id === auth()->id();
+
+                    $isExpired = $food->expires_at <= now();
+
+                    $isAvailable = $food->status === 'available'
+                        && !$isExpired
+                        && $remainingQuantity > 0;
+                @endphp
 
                 <div class="food-card">
 
@@ -297,21 +383,77 @@
                         </div>
 
                         <div class="food-info">
-                            <span>📦 Jumlah: {{ $food->quantity }}</span>
-
-                            <span>
-                                📍 {{ $food->pickup_location }}
-                            </span>
-
+                            <span>📦 Stok tersedia: {{ $remainingQuantity }}</span>
+                            <span>📍 {{ $food->pickup_location }}</span>
                             <span>
                                 ⏰ Batas:
                                 {{ \Carbon\Carbon::parse($food->expires_at)->format('d M Y, H:i') }}
                             </span>
                         </div>
 
-                        <span class="status">
-                            {{ ucfirst($food->status) }}
-                        </span>
+                        @if($isAvailable)
+                            <span class="status">Available</span>
+                        @elseif($isExpired)
+                            <span class="status" style="background:#fee2e2;color:#991b1b;">
+                                Expired
+                            </span>
+                        @else
+                            <span class="status" style="background:#f3f4f6;color:#6b7280;">
+                                Unavailable
+                            </span>
+                        @endif
+
+                        @if($isOwnFood)
+
+                            <div class="own-food">
+                                Ini makanan yang kamu unggah.
+                            </div>
+
+                        @elseif($isAvailable)
+
+                            <form
+                                action="{{ route('food-listings.claim', $food->id) }}"
+                                method="POST"
+                                class="claim-form"
+                            >
+                                @csrf
+
+                                <label for="quantity-{{ $food->id }}">
+                                    Jumlah yang ingin diklaim
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="quantity-{{ $food->id }}"
+                                    name="quantity"
+                                    value="1"
+                                    min="1"
+                                    max="{{ $remainingQuantity }}"
+                                    required
+                                >
+
+                                <label for="notes-{{ $food->id }}">
+                                    Catatan (opsional)
+                                </label>
+
+                                <textarea
+                                    id="notes-{{ $food->id }}"
+                                    name="notes"
+                                    placeholder="Contoh: Saya akan mengambil pukul 16.00"
+                                ></textarea>
+
+                                <button type="submit" class="claim-btn">
+                                    Claim Food
+                                </button>
+                            </form>
+
+                        @else
+
+                            <button class="claim-btn" disabled>
+                                Tidak Tersedia
+                            </button>
+
+                        @endif
 
                     </div>
                 </div>
@@ -319,20 +461,13 @@
             @empty
 
                 <div class="empty-state" style="grid-column: 1 / -1;">
-
                     <div class="empty-icon">🥗</div>
-
                     <h2>Belum Ada Makanan</h2>
-
-                    <p>
-                        Belum ada makanan yang ditambahkan.
-                        Yuk, mulai tambahkan makanan pertama!
-                    </p>
+                    <p>Belum ada makanan yang ditambahkan.</p>
 
                     <a href="{{ route('food-listings.create') }}" class="add-btn">
                         + Tambahkan Makanan
                     </a>
-
                 </div>
 
             @endforelse

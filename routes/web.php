@@ -38,6 +38,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/food-listings', [FoodListingController::class, 'store'])
         ->name('food-listings.store');
 
+    // Food Claims
+    Route::post('/food-listings/{foodListing}/claim', [\App\Http\Controllers\FoodClaimController::class, 'store'])
+        ->name('food-listings.claim');
+
 });
 
 require __DIR__.'/auth.php';

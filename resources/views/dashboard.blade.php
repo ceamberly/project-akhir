@@ -420,11 +420,13 @@
             .fr-layout { flex-direction: column; }
             .fr-sidebar { width: 100%; padding: 15px 16px; }
             .fr-brand { padding: 0 4px 13px; }
+
             .fr-brand-mark {
                 width: 36px;
                 height: 36px;
                 border-radius: 10px;
             }
+
             .fr-brand-name { font-size: 17px; }
 
             .fr-nav-label,
@@ -475,6 +477,7 @@
 
     <div class="fr-layout">
         <aside class="fr-sidebar">
+
             <div class="fr-brand">
                 <div class="fr-brand-mark">F</div>
                 <div>
@@ -490,7 +493,7 @@
                 Overview
             </a>
 
-            <a href="#" class="fr-nav">
+            <a href="{{ route('food-listings.index') }}" class="fr-nav">
                 <span class="fr-nav-icon">♧</span>
                 Food Listings
             </a>
@@ -530,6 +533,7 @@
         </aside>
 
         <main class="fr-main">
+
             <header class="fr-topbar">
                 <div class="fr-breadcrumb">
                     FoodRescue /
@@ -552,7 +556,8 @@
             </header>
 
             <div class="fr-content">
-                {{-- WELCOME SECTION --}}
+
+                {{-- WELCOME --}}
                 <section class="fr-welcome">
                     <div>
                         <div class="fr-eyebrow">
@@ -591,7 +596,7 @@
                     </div>
                 </section>
 
-                {{-- ROLE BANNER --}}
+                {{-- BANNER --}}
                 <section class="fr-banner">
                     <div class="fr-banner-text">
                         @if ($isAdmin)
@@ -639,6 +644,7 @@
                     </h2>
 
                     <div class="fr-stat-grid">
+
                         {{-- STAT 1 --}}
                         <div class="fr-stat">
                             <div class="fr-stat-top">
@@ -722,11 +728,13 @@
                                 @endif
                             </div>
                         </div>
+
                     </div>
                 </section>
 
                 {{-- BOTTOM PANELS --}}
                 <div class="fr-bottom-grid">
+
                     {{-- ACTIVITY --}}
                     <section class="fr-panel">
                         <div class="fr-panel-heading">
@@ -796,12 +804,14 @@
                             </div>
                         </div>
                     </section>
+
                 </div>
 
                 {{-- FOOTER --}}
                 <footer class="fr-footer">
                     FoodRescue &copy; {{ date('Y') }} — Food worth saving.
                 </footer>
+
             </div>
         </main>
     </div>

@@ -2,33 +2,24 @@
 
 namespace App\Models;
 
-use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
+#[\Illuminate\Database\Eloquent\Attributes\Fillable([
+    'name',
+    'email',
+    'password',
+    'role',
+])]
+#[\Illuminate\Database\Eloquent\Attributes\Hidden([
+    'password',
+    'remember_token',
+])]
 class User extends Authenticatable
 {
     use HasFactory, Notifiable;
-
-    public function isAdmin(): bool
-    {
-        return $this->role === 'admin';
-    }
-
-    public function isMerchant(): bool
-    {
-        return $this->role === 'merchant';
-    }
-
-    public function isRecipient(): bool
-    {
-        return $this->role === 'recipient';
-    }
 
     protected function casts(): array
     {
@@ -36,5 +27,15 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function foodListings(): HasMany
+    {
+        return $this->hasMany(FoodListing::class);
+    }
+
+    public function foodClaims(): HasMany
+    {
+        return $this->hasMany(FoodClaim::class);
     }
 }
