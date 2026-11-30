@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\FoodListingController;
 use App\Http\Controllers\ProfileController;
+use App\Models\FoodClaim;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -13,7 +14,18 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    $user = auth()->user();
+
+    // Request yang masuk ke makanan milik user login
+    $incomingClaims = FoodClaim::with(['user', 'foodListing'])
+        ->whereHas('foodListing', function ($query) use ($user) {
+            $query->where('user_id', $user->id);
+        })
+        ->where('status', 'pending')
+        ->latest()
+        ->get();
+
+    return view('dashboard', compact('incomingClaims'));
 })->middleware('auth')->name('dashboard');
 
 Route::middleware('auth')->group(function () {
@@ -42,11 +54,18 @@ Route::middleware('auth')->group(function () {
     Route::post('/food-listings/{foodListing}/claim', [\App\Http\Controllers\FoodClaimController::class, 'store'])
         ->name('food-listings.claim');
 
-    
     Route::get('/my-claims', [\App\Http\Controllers\MyClaimController::class, 'index'])
         ->name('my-claims.index');
 
+    // Incoming Claims
+    Route::get('/incoming-claims', [\App\Http\Controllers\IncomingClaimController::class, 'index'])
+        ->name('incoming-claims.index');
 
+    Route::patch('/incoming-claims/{foodClaim}/approve', [\App\Http\Controllers\IncomingClaimController::class, 'approve'])
+        ->name('incoming-claims.approve');
+
+    Route::patch('/incoming-claims/{foodClaim}/reject', [\App\Http\Controllers\IncomingClaimController::class, 'reject'])
+        ->name('incoming-claims.reject');
 });
 
 require __DIR__.'/auth.php';

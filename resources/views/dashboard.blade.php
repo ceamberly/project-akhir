@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FoodRescue — Dashboard</title>
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
@@ -13,9 +14,18 @@
 
         body {
             margin: 0;
-            background: #f6f7f4;
-            color: #24352b;
+            background: #f5f7f4;
             font-family: Arial, Helvetica, sans-serif;
+            color: #193b2b;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
         }
 
         .fr-layout {
@@ -23,549 +33,650 @@
             display: flex;
         }
 
+        /* SIDEBAR */
         .fr-sidebar {
             width: 248px;
-            background: #183c2b;
-            color: #fff;
-            padding: 26px 18px;
-            display: flex;
-            flex-direction: column;
+            min-height: 100vh;
+            background: #173f2e;
+            color: white;
+            padding: 28px 18px;
             flex-shrink: 0;
         }
 
         .fr-brand {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 4px 10px 30px;
+            gap: 13px;
+            margin: 4px 10px 48px;
         }
 
-        .fr-brand-mark {
-            width: 42px;
-            height: 42px;
-            display: grid;
-            place-items: center;
-            background: #d6e8c8;
-            color: #183c2b;
-            font-size: 21px;
-            font-weight: 800;
-            border-radius: 13px;
+        .fr-brand-logo {
+            width: 43px;
+            height: 43px;
+            border-radius: 14px;
+            background: #d5e9c9;
+            color: #17422e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            font-weight: bold;
         }
 
         .fr-brand-name {
-            font-size: 19px;
+            font-size: 20px;
             font-weight: 700;
-            letter-spacing: -0.6px;
         }
 
         .fr-brand-sub {
             font-size: 11px;
-            color: #b7cbbb;
+            color: #b7d1c0;
             margin-top: 4px;
         }
 
-        .fr-nav-label {
+        .fr-menu-label {
             font-size: 10px;
-            color: #a9c0ae;
-            letter-spacing: 1.5px;
-            padding: 14px 12px 9px;
+            letter-spacing: 2px;
+            color: #b4cdbd;
+            margin: 0 12px 13px;
         }
 
         .fr-nav {
             display: flex;
             align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: #c7d6ca;
-            padding: 12px;
-            border-radius: 10px;
+            gap: 13px;
+            padding: 15px 14px;
+            margin-bottom: 5px;
+            border-radius: 12px;
+            color: #e1eee5;
             font-size: 14px;
-            margin-bottom: 4px;
             transition: .2s;
         }
 
-        .fr-nav:hover,
-        .fr-nav.active {
-            background: #2b5540;
-            color: #fff;
+        .fr-nav:hover {
+            background: #28563f;
         }
 
         .fr-nav.active {
-            box-shadow: inset 3px 0 #c5dfaa;
+            background: #2b5942;
+            box-shadow: inset 3px 0 #c4e0ad;
+            color: white;
         }
 
         .fr-nav-icon {
-            width: 22px;
+            width: 20px;
             text-align: center;
             font-size: 17px;
         }
 
-        .fr-sidebar-bottom {
-            margin-top: auto;
-            padding-top: 25px;
+        .fr-review-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 23px;
+            height: 23px;
+            padding: 0 7px;
+            border-radius: 20px;
+            background: #f1c65b;
+            color: #42320c;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: auto;
         }
 
-        .fr-help {
-            background: #244b35;
-            border: 1px solid #385e47;
-            border-radius: 12px;
-            padding: 15px;
-            margin-bottom: 20px;
+        .fr-account-label {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #b4cdbd;
+            margin: 30px 12px 13px;
         }
 
-        .fr-help-title {
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 7px;
-        }
-
-        .fr-help-text {
-            font-size: 11px;
-            color: #c1d1c4;
-            line-height: 1.6;
-        }
-
-        .fr-logout {
-            width: 100%;
-            border: 0;
-            background: transparent;
-            color: #c7d6ca;
-            cursor: pointer;
-            text-align: left;
-            padding: 12px;
-            font-size: 13px;
-            border-radius: 9px;
-        }
-
-        .fr-logout:hover {
-            background: #2b5540;
-            color: white;
-        }
-
+        /* MAIN */
         .fr-main {
             flex: 1;
             min-width: 0;
         }
 
         .fr-topbar {
-            height: 76px;
+            height: 88px;
             background: #fff;
-            border-bottom: 1px solid #e8ebe5;
+            border-bottom: 1px solid #e8ece7;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
             padding: 0 38px;
         }
 
         .fr-breadcrumb {
-            color: #8b958d;
             font-size: 13px;
+            color: #77857b;
         }
 
-        .fr-top-user {
+        .fr-user {
             display: flex;
             align-items: center;
             gap: 12px;
         }
 
         .fr-avatar {
-            width: 38px;
-            height: 38px;
-            background: #e3edda;
-            color: #28543b;
-            display: grid;
-            place-items: center;
+            width: 43px;
+            height: 43px;
             border-radius: 50%;
-            font-weight: 700;
-            font-size: 14px;
+            background: #e5efdc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #28563b;
+            font-weight: bold;
         }
 
         .fr-user-name {
+            font-weight: bold;
             font-size: 13px;
-            font-weight: 700;
+            color: #203c2c;
         }
 
-        .fr-user-role {
+        .fr-user-sub {
             font-size: 11px;
-            color: #879188;
-            margin-top: 3px;
-            text-transform: capitalize;
+            color: #859087;
+            margin-top: 5px;
         }
 
         .fr-content {
-            padding: 34px 38px;
-            max-width: 1500px;
-            margin: auto;
+            max-width: 1450px;
+            margin: 0 auto;
+            padding: 35px 38px 55px;
         }
 
-        .fr-welcome {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 20px;
-            margin-bottom: 28px;
-        }
-
-        .fr-eyebrow {
-            color: #64806b;
-            text-transform: uppercase;
+        .fr-welcome-label {
             font-size: 11px;
-            letter-spacing: 1.6px;
-            font-weight: 700;
-            margin-bottom: 12px;
+            letter-spacing: 2px;
+            color: #718878;
+            font-weight: bold;
+            margin-bottom: 15px;
         }
 
-        .fr-title {
-            font-size: clamp(25px, 3vw, 34px);
-            letter-spacing: -1.2px;
+        .fr-heading-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .fr-heading {
+            font-size: 34px;
             margin: 0;
-            font-weight: 700;
+            letter-spacing: -1px;
+            color: #193e2b;
         }
 
-        .fr-description {
-            color: #808981;
+        .fr-subtitle {
+            color: #758078;
             font-size: 14px;
-            margin-top: 10px;
-            line-height: 1.6;
+            margin-top: 13px;
         }
 
         .fr-date {
-            color: #647269;
             background: white;
-            border: 1px solid #e7ebe5;
-            padding: 11px 15px;
-            border-radius: 10px;
+            border: 1px solid #e4e9e2;
+            border-radius: 12px;
+            padding: 13px 18px;
+            color: #77837a;
             font-size: 12px;
             white-space: nowrap;
         }
 
+        /* BANNER */
         .fr-banner {
-            background: #e3eddc;
-            border-radius: 16px;
-            padding: 27px 30px;
+            margin-top: 30px;
+            padding: 35px 30px;
+            border-radius: 22px;
+            background: #e3eedb;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 24px;
-            margin-bottom: 27px;
-            overflow: hidden;
-        }
-
-        .fr-banner-text {
-            max-width: 560px;
+            gap: 20px;
         }
 
         .fr-banner h2 {
             font-size: 21px;
-            margin: 0 0 9px;
-            color: #214632;
-            letter-spacing: -.5px;
+            font-weight: 500;
+            margin: 0;
+            color: #254b34;
         }
 
         .fr-banner p {
+            margin: 12px 0 0;
+            color: #55715c;
             font-size: 13px;
-            color: #54705a;
             line-height: 1.7;
-            margin: 0;
         }
 
-        .fr-banner-art {
-            font-size: 58px;
-            opacity: .85;
-            padding: 0 15px;
+        .fr-banner-icon {
+            font-size: 45px;
+            flex-shrink: 0;
         }
 
-        .fr-section-heading {
-            font-size: 15px;
-            font-weight: 700;
-            margin: 0 0 16px;
+        /* FLASH */
+        .fr-alert {
+            padding: 15px 18px;
+            border-radius: 12px;
+            margin: 0 0 20px;
+            font-size: 14px;
         }
 
-        .fr-stat-grid {
+        .fr-alert-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .fr-alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* STATISTICS */
+        .fr-section-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin: 30px 0 17px;
+            color: #244632;
+        }
+
+        .fr-stats {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 16px;
-            margin-bottom: 27px;
         }
 
-        .fr-stat {
-            background: #fff;
-            border: 1px solid #e9ece7;
-            border-radius: 13px;
-            padding: 20px;
-            min-height: 132px;
+        .fr-stat-card {
+            background: white;
+            border: 1px solid #e8ece7;
+            border-radius: 17px;
+            padding: 22px 20px;
+            min-height: 150px;
         }
 
         .fr-stat-top {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 18px;
+            justify-content: space-between;
+            gap: 10px;
         }
 
         .fr-stat-label {
+            color: #78847a;
             font-size: 12px;
-            color: #778179;
         }
 
         .fr-stat-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            display: grid;
-            place-items: center;
-            background: #edf4e9;
-            color: #436c4d;
-            font-size: 16px;
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            background: #edf5e9;
+            color: #47744e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
         }
 
-        .fr-stat-value {
-            font-size: 25px;
-            font-weight: 700;
-            color: #263b2d;
+        .fr-stat-number {
+            font-size: 30px;
+            font-weight: bold;
+            margin-top: 22px;
+            color: #244631;
         }
 
-        .fr-stat-note {
+        .fr-stat-desc {
             font-size: 11px;
-            color: #9aa29b;
-            margin-top: 7px;
+            color: #89938b;
+            margin-top: 8px;
         }
 
-        .fr-bottom-grid {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr;
-            gap: 17px;
-        }
-
+        /* PANEL */
         .fr-panel {
             background: white;
-            border: 1px solid #e9ece7;
-            border-radius: 13px;
-            padding: 22px;
+            border: 1px solid #e7ece6;
+            border-radius: 18px;
+            padding: 23px;
+            margin-top: 25px;
         }
 
         .fr-panel-heading {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 18px;
+            gap: 12px;
+            margin-bottom: 6px;
         }
 
         .fr-panel-heading h3 {
-            font-size: 14px;
+            font-size: 17px;
             margin: 0;
+            color: #234632;
         }
 
-        .fr-panel-muted {
+        .fr-panel-subtitle {
+            font-size: 12px;
+            color: #8a948d;
+            margin-top: 8px;
+        }
+
+        .fr-request {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 22px 0;
+            border-top: 1px solid #edf0ec;
+        }
+
+        .fr-request-info {
+            min-width: 0;
+        }
+
+        .fr-request-food {
+            font-size: 16px;
+            font-weight: bold;
+            color: #244832;
+            margin-bottom: 8px;
+        }
+
+        .fr-request-meta {
+            font-size: 13px;
+            color: #758178;
+            line-height: 1.9;
+        }
+
+        .fr-pending {
+            display: inline-block;
+            background: #fff4d8;
+            color: #916a14;
+            padding: 5px 10px;
+            border-radius: 20px;
             font-size: 11px;
-            color: #9aa29b;
+            font-weight: bold;
+        }
+
+        .fr-actions {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .fr-btn {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        .fr-btn:hover {
+            opacity: .85;
+            transform: translateY(-1px);
+        }
+
+        .fr-btn-approve {
+            background: #277547;
+            color: white;
+        }
+
+        .fr-btn-reject {
+            background: #fff0f0;
+            color: #b93636;
         }
 
         .fr-empty {
-            border: 1px dashed #dce3da;
-            border-radius: 10px;
-            padding: 26px 15px;
             text-align: center;
+            padding: 34px 15px;
+            border-top: 1px solid #edf0ec;
         }
 
         .fr-empty-icon {
-            font-size: 25px;
+            font-size: 28px;
             margin-bottom: 10px;
         }
 
         .fr-empty-title {
-            font-size: 13px;
-            font-weight: 700;
-            color: #4b5e50;
-            margin-bottom: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #43594a;
         }
 
         .fr-empty-text {
-            color: #929b94;
+            color: #8a948d;
             font-size: 12px;
-            line-height: 1.6;
+            margin-top: 8px;
+            line-height: 1.7;
         }
 
-        .fr-impact {
-            background: #f7f8f5;
-            border-radius: 10px;
-            padding: 15px;
-            margin-top: 12px;
+        /* QUICK LINKS */
+        .fr-quick-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 18px;
         }
 
-        .fr-impact-title {
+        .fr-quick-card {
+            display: block;
+            background: white;
+            border: 1px solid #e7ece6;
+            padding: 22px;
+            border-radius: 17px;
+            transition: .2s;
+        }
+
+        .fr-quick-card:hover {
+            transform: translateY(-2px);
+            border-color: #b9d4b2;
+        }
+
+        .fr-quick-icon {
+            width: 38px;
+            height: 38px;
+            background: #edf5e9;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #47744e;
+            margin-bottom: 15px;
+        }
+
+        .fr-quick-card h3 {
+            margin: 0;
+            font-size: 14px;
+            color: #294a34;
+        }
+
+        .fr-quick-card p {
+            margin: 9px 0 0;
             font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 7px;
-        }
-
-        .fr-impact-text {
-            color: #7d887f;
-            font-size: 11px;
+            color: #89938b;
             line-height: 1.6;
         }
 
         .fr-footer {
-            padding: 25px 0 8px;
+            margin-top: 40px;
             text-align: center;
-            color: #a1a9a2;
+            color: #98a198;
             font-size: 11px;
         }
 
-        /* TABLET */
+        /* RESPONSIVE */
         @media (max-width: 1000px) {
             .fr-sidebar {
                 width: 215px;
+            }
+
+            .fr-content {
+                padding: 30px 25px;
             }
 
             .fr-topbar {
                 padding: 0 25px;
             }
 
-            .fr-content {
-                padding: 28px 25px;
-            }
-
-            .fr-bottom-grid {
-                grid-template-columns: 1fr;
+            .fr-stats,
+            .fr-quick-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
-        /* MOBILE */
         @media (max-width: 700px) {
             .fr-layout {
-                flex-direction: column;
+                display: block;
             }
 
             .fr-sidebar {
                 width: 100%;
-                padding: 15px 16px;
+                min-height: auto;
+                padding: 17px 15px;
             }
 
             .fr-brand {
-                padding: 0 4px 13px;
+                margin: 0 8px 20px;
             }
 
-            .fr-brand-mark {
-                width: 36px;
-                height: 36px;
-                border-radius: 10px;
+            .fr-menu-label {
+                margin-top: 15px;
             }
 
-            .fr-brand-name {
-                font-size: 17px;
-            }
-
-            /* Semua menu sidebar tetap ditampilkan di HP */
-            .fr-nav-label {
-                padding: 8px 4px;
+            .fr-sidebar nav {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 5px;
             }
 
             .fr-nav {
-                display: flex;
-                margin-bottom: 4px;
-                padding: 10px;
+                margin: 0;
+                padding: 12px 10px;
+                font-size: 12px;
             }
 
-            .fr-sidebar-bottom {
-                margin-top: 15px;
-                padding-top: 10px;
+            .fr-account-label {
+                margin-top: 20px;
             }
 
             .fr-topbar {
-                height: 62px;
+                height: 70px;
                 padding: 0 17px;
             }
 
             .fr-content {
-                padding: 24px 17px;
+                padding: 25px 16px 40px;
             }
 
-            .fr-welcome {
+            .fr-heading {
+                font-size: 27px;
+            }
+
+            .fr-heading-row {
                 flex-direction: column;
-                margin-bottom: 21px;
-            }
-
-            .fr-title {
-                font-size: 26px;
             }
 
             .fr-date {
-                font-size: 11px;
+                padding: 10px 13px;
             }
 
             .fr-banner {
-                padding: 22px;
+                padding: 25px 20px;
+                border-radius: 17px;
             }
 
             .fr-banner h2 {
                 font-size: 18px;
             }
 
-            .fr-banner-art {
-                font-size: 40px;
-                padding: 0;
+            .fr-banner p {
+                font-size: 12px;
             }
 
-            .fr-stat-grid {
+            .fr-banner-icon {
+                font-size: 34px;
+            }
+
+            .fr-stats,
+            .fr-quick-grid {
                 grid-template-columns: 1fr;
-                gap: 11px;
             }
 
-            .fr-stat {
-                min-height: auto;
-                padding: 17px;
-            }
-
-            .fr-stat-top {
-                margin-bottom: 12px;
-            }
-
-            .fr-stat-value {
-                font-size: 23px;
+            .fr-stat-card {
+                min-height: 130px;
             }
 
             .fr-panel {
-                padding: 17px;
-            }
-        }
-
-        @media (max-width: 390px) {
-            .fr-banner-art {
-                display: none;
+                padding: 18px;
             }
 
-            .fr-top-user {
-                gap: 8px;
+            .fr-request {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .fr-actions {
+                width: 100%;
+            }
+
+            .fr-actions form {
+                flex: 1;
+            }
+
+            .fr-btn {
+                width: 100%;
             }
         }
     </style>
 </head>
 
 <body>
-    @php
-        $user = auth()->user();
-        $name = $user->name ?? 'Pengguna';
-        $role = $user->role ?? 'recipient';
-        $initial = strtoupper(substr($name, 0, 1));
-    @endphp
 
-    <div class="fr-layout">
+@php
+    $user = auth()->user();
+    $name = $user->name ?? 'Pengguna';
+    $initial = strtoupper(substr($name, 0, 1));
 
-        <!-- SIDEBAR -->
-        <aside class="fr-sidebar">
+    // Semua akun memiliki hak posting dan claim.
+    // Request hanya milik makanan yang diposting user ini.
+    $incomingClaimsCount = $incomingClaims->count();
 
-            <div class="fr-brand">
-                <div class="fr-brand-mark">F</div>
-                <div>
-                    <div class="fr-brand-name">FoodRescue</div>
-                    <div class="fr-brand-sub">Food worth saving.</div>
-                </div>
+    $availableFoodCount = \App\Models\FoodListing::where('status', 'available')
+        ->count();
+
+    $myClaimsCount = \App\Models\FoodClaim::where('user_id', $user->id)
+        ->count();
+
+    $myFoodPostsCount = \App\Models\FoodListing::where('user_id', $user->id)
+        ->count();
+
+    $approvedClaimsCount = \App\Models\FoodClaim::whereHas('foodListing', function ($query) use ($user) {
+        $query->where('user_id', $user->id);
+    })->where('status', 'approved')->count();
+@endphp
+
+<div class="fr-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="fr-sidebar">
+
+        <div class="fr-brand">
+            <div class="fr-brand-logo">F</div>
+            <div>
+                <div class="fr-brand-name">FoodRescue</div>
+                <div class="fr-brand-sub">Food worth saving.</div>
             </div>
+        </div>
 
-            <div class="fr-nav-label">MENU UTAMA</div>
+        <div class="fr-menu-label">MENU UTAMA</div>
 
+        <nav>
             <a href="{{ route('dashboard') }}"
                class="fr-nav {{ request()->routeIs('dashboard') ? 'active' : '' }}">
                 <span class="fr-nav-icon">⌂</span>
@@ -584,311 +695,329 @@
                 My Claims
             </a>
 
-            <a href="#"
+            <a href="{{ route('incoming-claims.index') }}"
+               class="fr-nav {{ request()->routeIs('incoming-claims.*') ? 'active' : '' }}">
+                <span class="fr-nav-icon">✓</span>
+                Incoming Requests
+
+                @if ($incomingClaimsCount > 0)
+                    <span class="fr-review-count">{{ $incomingClaimsCount }}</span>
+                @endif
+            </a>
+
+            <a href="{{ route('dashboard') }}#impact"
                class="fr-nav">
                 <span class="fr-nav-icon">♡</span>
                 Impact
             </a>
+        </nav>
 
-            <div class="fr-nav-label">ACCOUNT</div>
+        <div class="fr-account-label">ACCOUNT</div>
 
-            <a href="{{ route('profile.edit') }}"
-               class="fr-nav {{ request()->routeIs('profile.*') ? 'active' : '' }}">
-                <span class="fr-nav-icon">⚙</span>
-                Profile Settings
-            </a>
+        <a href="{{ route('profile.edit') }}"
+           class="fr-nav {{ request()->routeIs('profile.*') ? 'active' : '' }}">
+            <span class="fr-nav-icon">⚙</span>
+            Profile Settings
+        </a>
 
-            <div class="fr-sidebar-bottom">
-                <div class="fr-help">
-                    <div class="fr-help-title">Save food, help people.</div>
-                    <div class="fr-help-text">
-                        Setiap makanan yang diselamatkan punya arti bagi seseorang.
+        <form method="POST" action="{{ route('logout') }}" style="margin-top:10px;">
+            @csrf
+            <button type="submit"
+                    class="fr-nav"
+                    style="background:none;border:0;color:#e1eee5;width:100%;cursor:pointer;text-align:left;">
+                <span class="fr-nav-icon">↪</span>
+                Logout
+            </button>
+        </form>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="fr-main">
+
+        <!-- TOPBAR -->
+        <header class="fr-topbar">
+            <div class="fr-breadcrumb">
+                FoodRescue / Overview
+            </div>
+
+            <div class="fr-user">
+                <div class="fr-avatar">{{ $initial }}</div>
+                <div>
+                    <div class="fr-user-name">{{ $name }}</div>
+                    <div class="fr-user-sub">Community Member</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="fr-content">
+
+            <!-- ALERTS -->
+            @if (session('success'))
+                <div class="fr-alert fr-alert-success">
+                    ✓ {{ session('success') }}
+                </div>
+            @endif
+
+            @if (session('error'))
+                <div class="fr-alert fr-alert-error">
+                    {{ session('error') }}
+                </div>
+            @endif
+
+            @if ($errors->any())
+                <div class="fr-alert fr-alert-error">
+                    @foreach ($errors->all() as $error)
+                        <div>{{ $error }}</div>
+                    @endforeach
+                </div>
+            @endif
+
+            <!-- WELCOME -->
+            <div class="fr-welcome-label">
+                YOUR FOODRESCUE SPACE
+            </div>
+
+            <div class="fr-heading-row">
+                <div>
+                    <h1 class="fr-heading">
+                        Good day, {{ $name }}.
+                    </h1>
+
+                    <div class="fr-subtitle">
+                        Discover available food and make a difference today.
                     </div>
                 </div>
 
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="fr-logout">
-                        ↪ &nbsp; Log out
-                    </button>
-                </form>
+                <div class="fr-date">
+                    {{ now()->format('l, d F Y') }}
+                </div>
             </div>
-        </aside>
 
-        <!-- MAIN DASHBOARD -->
-        <main class="fr-main">
+            <!-- BANNER -->
+            <section class="fr-banner">
+                <div>
+                    <h2>Good food deserves a second chance.</h2>
+                    <p>
+                        Share surplus food, claim what you need,
+                        and help reduce food waste in your community.
+                    </p>
+                </div>
 
-            <header class="fr-topbar">
-                <div class="fr-breadcrumb">
-                    FoodRescue /
-                    @if ($role === 'admin')
-                        Admin Overview
-                    @elseif ($role === 'merchant')
-                        Merchant Overview
+                <div class="fr-banner-icon">🍃</div>
+            </section>
+
+            <!-- STATISTICS -->
+            <h2 class="fr-section-title">Your Overview</h2>
+
+            <div class="fr-stats">
+
+                <div class="fr-stat-card">
+                    <div class="fr-stat-top">
+                        <div class="fr-stat-label">Available Food</div>
+                        <div class="fr-stat-icon">♧</div>
+                    </div>
+
+                    <div class="fr-stat-number">
+                        {{ $availableFoodCount }}
+                    </div>
+
+                    <div class="fr-stat-desc">
+                        Food currently available to claim
+                    </div>
+                </div>
+
+                <div class="fr-stat-card">
+                    <div class="fr-stat-top">
+                        <div class="fr-stat-label">My Claims</div>
+                        <div class="fr-stat-icon">⇄</div>
+                    </div>
+
+                    <div class="fr-stat-number">
+                        {{ $myClaimsCount }}
+                    </div>
+
+                    <div class="fr-stat-desc">
+                        Your food claim activity
+                    </div>
+                </div>
+
+                <div class="fr-stat-card">
+                    <div class="fr-stat-top">
+                        <div class="fr-stat-label">My Food Posts</div>
+                        <div class="fr-stat-icon">♡</div>
+                    </div>
+
+                    <div class="fr-stat-number">
+                        {{ $myFoodPostsCount }}
+                    </div>
+
+                    <div class="fr-stat-desc">
+                        Food you've shared with the community
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- INCOMING REQUESTS -->
+            <section class="fr-panel" id="incoming-requests">
+
+                <div class="fr-panel-heading">
+                    <h3>Incoming Requests</h3>
+
+                    @if ($incomingClaimsCount > 0)
+                        <span class="fr-review-count">
+                            {{ $incomingClaimsCount }} Pending
+                        </span>
                     @else
-                        Overview
+                        <span style="font-size:12px;color:#89938b;">
+                            0 Pending
+                        </span>
                     @endif
                 </div>
 
-                <div class="fr-top-user">
-                    <div class="fr-avatar">{{ $initial }}</div>
-                    <div>
-                        <div class="fr-user-name">{{ $name }}</div>
-                        <div class="fr-user-role">{{ $role }}</div>
-                    </div>
-                </div>
-            </header>
-
-            <div class="fr-content">
-
-                <!-- WELCOME SECTION -->
-                <section class="fr-welcome">
-                    <div>
-                        <div class="fr-eyebrow">
-                            @if ($role === 'admin')
-                                ADMINISTRATOR SPACE
-                            @elseif ($role === 'merchant')
-                                MERCHANT SPACE
-                            @else
-                                YOUR FOODRESCUE SPACE
-                            @endif
-                        </div>
-
-                        <h1 class="fr-title">
-                            @if ($role === 'admin')
-                                Welcome, Admin {{ $name }}.
-                            @elseif ($role === 'merchant')
-                                Good day, {{ $name }}.
-                            @else
-                                Good day, {{ $name }}.
-                            @endif
-                        </h1>
-
-                        <p class="fr-description">
-                            @if ($role === 'admin')
-                                Manage the platform and monitor food rescue activities.
-                            @elseif ($role === 'merchant')
-                                Manage your surplus food and help reduce food waste.
-                            @else
-                                Discover available food and make a difference today.
-                            @endif
-                        </p>
-                    </div>
-
-                    <div class="fr-date">
-                        {{ now()->translatedFormat('l, d F Y') }}
-                    </div>
-                </section>
-
-                <!-- ROLE BANNER -->
-                <section class="fr-banner">
-                    <div class="fr-banner-text">
-                        @if ($role === 'admin')
-                            <h2>Keep FoodRescue running smoothly.</h2>
-                            <p>
-                                Monitor listings, users, and rescue activity across
-                                the platform. Your oversight helps the community work better.
-                            </p>
-                        @elseif ($role === 'merchant')
-                            <h2>Give surplus food a second chance.</h2>
-                            <p>
-                                Share food that is still good to eat and help make it
-                                available to people in your community.
-                            </p>
-                        @else
-                            <h2>Good food deserves a second chance.</h2>
-                            <p>
-                                Find surplus food shared by local merchants, claim what
-                                you need, and help reduce food waste.
-                            </p>
-                        @endif
-                    </div>
-
-                    <div class="fr-banner-art">
-                        @if ($role === 'admin')
-                            🛡️
-                        @elseif ($role === 'merchant')
-                            🥗
-                        @else
-                            🥬
-                        @endif
-                    </div>
-                </section>
-
-                <!-- STATISTICS -->
-                <section>
-                    <h2 class="fr-section-heading">
-                        @if ($role === 'admin')
-                            Platform Overview
-                        @elseif ($role === 'merchant')
-                            Your Store Overview
-                        @else
-                            Your Overview
-                        @endif
-                    </h2>
-
-                    <div class="fr-stat-grid">
-
-                        <div class="fr-stat">
-                            <div class="fr-stat-top">
-                                <div class="fr-stat-label">
-                                    @if ($role === 'admin')
-                                        Total Food Listings
-                                    @elseif ($role === 'merchant')
-                                        Your Food Listings
-                                    @else
-                                        Available Food
-                                    @endif
-                                </div>
-                                <div class="fr-stat-icon">♧</div>
-                            </div>
-
-                            <div class="fr-stat-value">—</div>
-
-                            <div class="fr-stat-note">
-                                @if ($role === 'admin')
-                                    Platform listings
-                                @elseif ($role === 'merchant')
-                                    Listings you have shared
-                                @else
-                                    Food available to claim
-                                @endif
-                            </div>
-                        </div>
-
-                        <div class="fr-stat">
-                            <div class="fr-stat-top">
-                                <div class="fr-stat-label">
-                                    @if ($role === 'admin')
-                                        Total Claims
-                                    @elseif ($role === 'merchant')
-                                        Incoming Claims
-                                    @else
-                                        My Claims
-                                    @endif
-                                </div>
-                                <div class="fr-stat-icon">⇄</div>
-                            </div>
-
-                            <div class="fr-stat-value">—</div>
-
-                            <div class="fr-stat-note">
-                                @if ($role === 'admin')
-                                    Claims across the platform
-                                @elseif ($role === 'merchant')
-                                    Claims on your food listings
-                                @else
-                                    Your claim activity
-                                @endif
-                            </div>
-                        </div>
-
-                        <div class="fr-stat">
-                            <div class="fr-stat-top">
-                                <div class="fr-stat-label">
-                                    @if ($role === 'admin')
-                                        Food Rescued
-                                    @elseif ($role === 'merchant')
-                                        Food Donated
-                                    @else
-                                        Food Rescued
-                                    @endif
-                                </div>
-                                <div class="fr-stat-icon">♡</div>
-                            </div>
-
-                            <div class="fr-stat-value">—</div>
-
-                            <div class="fr-stat-note">
-                                @if ($role === 'admin')
-                                    Community impact
-                                @elseif ($role === 'merchant')
-                                    Your contribution
-                                @else
-                                    Your community impact
-                                @endif
-                            </div>
-                        </div>
-
-                    </div>
-                </section>
-
-                <!-- BOTTOM CONTENT -->
-                <div class="fr-bottom-grid">
-
-                    <section class="fr-panel">
-                        <div class="fr-panel-heading">
-                            <h3>
-                                @if ($role === 'admin')
-                                    Platform Activity
-                                @elseif ($role === 'merchant')
-                                    Listing & Claim Activity
-                                @else
-                                    Recent Activity
-                                @endif
-                            </h3>
-                            <span class="fr-panel-muted">Updates</span>
-                        </div>
-
-                        <div class="fr-empty">
-                            <div class="fr-empty-icon">⌁</div>
-                            <div class="fr-empty-title">Nothing to show yet</div>
-                            <div class="fr-empty-text">
-                                @if ($role === 'admin')
-                                    Platform updates will appear here as activity is recorded.
-                                @elseif ($role === 'merchant')
-                                    Updates about your listings and incoming claims will appear here.
-                                @else
-                                    Your claims and food rescue activity will appear here.
-                                @endif
-                            </div>
-                        </div>
-                    </section>
-
-                    <section class="fr-panel">
-                        <div class="fr-panel-heading">
-                            <h3>
-                                @if ($role === 'admin')
-                                    Community Impact
-                                @elseif ($role === 'merchant')
-                                    Your Contribution
-                                @else
-                                    Your Impact
-                                @endif
-                            </h3>
-                            <span class="fr-panel-muted">Community</span>
-                        </div>
-
-                        <div class="fr-empty">
-                            <div class="fr-empty-icon">🌱</div>
-                            <div class="fr-empty-title">Every rescue matters</div>
-                            <div class="fr-empty-text">
-                                @if ($role === 'admin')
-                                    Track the platform's progress in reducing food waste.
-                                @elseif ($role === 'merchant')
-                                    Your shared surplus food can help someone in your community.
-                                @else
-                                    Help reduce food waste and make surplus food more accessible.
-                                @endif
-                            </div>
-                        </div>
-
-                        <div class="fr-impact">
-                            <div class="fr-impact-title">Our mission</div>
-                            <div class="fr-impact-text">
-                                Bringing good food to people, instead of letting it go to waste.
-                            </div>
-                        </div>
-                    </section>
-
+                <div class="fr-panel-subtitle">
+                    Requests from people who want to claim food you posted.
                 </div>
 
-                <footer class="fr-footer">
-                    FoodRescue &copy; {{ date('Y') }} — Food worth saving.
-                </footer>
+                @forelse ($incomingClaims as $claim)
+
+                    <div class="fr-request">
+
+                        <div class="fr-request-info">
+
+                            <div class="fr-request-food">
+                                {{ $claim->foodListing->name ?? 'Food listing' }}
+                            </div>
+
+                            <div class="fr-request-meta">
+                                Requested by:
+                                <strong>{{ $claim->user->name ?? 'Unknown user' }}</strong>
+                                <br>
+
+                                Quantity:
+                                <strong>{{ $claim->quantity }}</strong>
+                                <br>
+
+                                Status:
+                                <span class="fr-pending">Pending Approval</span>
+                            </div>
+
+                            @if ($claim->notes)
+                                <div class="fr-request-meta" style="margin-top:8px;">
+                                    Note: {{ $claim->notes }}
+                                </div>
+                            @endif
+
+                        </div>
+
+                        <div class="fr-actions">
+
+                            <!-- APPROVE -->
+                            <form method="POST"
+                                  action="{{ route('incoming-claims.approve', $claim) }}">
+                                @csrf
+                                @method('PATCH')
+
+                                <button type="submit"
+                                        class="fr-btn fr-btn-approve">
+                                    ✓ Approve
+                                </button>
+                            </form>
+
+                            <!-- REJECT -->
+                            <form method="POST"
+                                  action="{{ route('incoming-claims.reject', $claim) }}">
+                                @csrf
+                                @method('PATCH')
+
+                                <button type="submit"
+                                        class="fr-btn fr-btn-reject">
+                                    ✕ Reject
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                @empty
+
+                    <div class="fr-empty">
+                        <div class="fr-empty-icon">📭</div>
+
+                        <div class="fr-empty-title">
+                            No pending requests
+                        </div>
+
+                        <div class="fr-empty-text">
+                            When someone requests food you've posted,
+                            their request will appear here automatically.
+                        </div>
+                    </div>
+
+                @endforelse
+
+            </section>
+
+            <!-- QUICK ACCESS -->
+            <h2 class="fr-section-title">Quick Access</h2>
+
+            <div class="fr-quick-grid">
+
+                <a href="{{ route('food-listings.index') }}"
+                   class="fr-quick-card">
+                    <div class="fr-quick-icon">♧</div>
+                    <h3>Explore Food</h3>
+                    <p>Find available food and claim what you need.</p>
+                </a>
+
+                <a href="{{ route('my-claims.index') }}"
+                   class="fr-quick-card">
+                    <div class="fr-quick-icon">⇄</div>
+                    <h3>My Claims</h3>
+                    <p>Track your requests and their current status.</p>
+                </a>
+
+                <a href="{{ route('food-listings.create') }}"
+                   class="fr-quick-card">
+                    <div class="fr-quick-icon">＋</div>
+                    <h3>Share Food</h3>
+                    <p>Post surplus food for someone in your community.</p>
+                </a>
 
             </div>
-        </main>
-    </div>
+
+            <!-- IMPACT -->
+            <section class="fr-panel" id="impact">
+
+                <div class="fr-panel-heading">
+                    <h3>Your Community Impact</h3>
+                </div>
+
+                <div class="fr-panel-subtitle">
+                    Your approved food claims from the food you've shared.
+                </div>
+
+                <div class="fr-stat-number">
+                    {{ $approvedClaimsCount }}
+                </div>
+
+                <div class="fr-stat-desc">
+                    Approved requests for your food posts
+                </div>
+
+            </section>
+
+            <footer class="fr-footer">
+                FoodRescue · Food worth saving.
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
 </body>
 </html>
