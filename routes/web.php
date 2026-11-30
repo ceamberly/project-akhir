@@ -16,7 +16,6 @@ Route::get('/', function () {
 Route::get('/dashboard', function () {
     $user = auth()->user();
 
-    // Request yang masuk ke makanan milik user login
     $incomingClaims = FoodClaim::with(['user', 'foodListing'])
         ->whereHas('foodListing', function ($query) use ($user) {
             $query->where('user_id', $user->id);
@@ -50,12 +49,25 @@ Route::middleware('auth')->group(function () {
     Route::post('/food-listings', [FoodListingController::class, 'store'])
         ->name('food-listings.store');
 
-    // Food Claims
     Route::post('/food-listings/{foodListing}/claim', [\App\Http\Controllers\FoodClaimController::class, 'store'])
         ->name('food-listings.claim');
 
+    // My Claims
     Route::get('/my-claims', [\App\Http\Controllers\MyClaimController::class, 'index'])
         ->name('my-claims.index');
+
+    // My Food Posts
+    Route::get('/my-food-posts', [FoodListingController::class, 'myPosts'])
+        ->name('my-food-posts.index');
+
+    Route::get('/my-food-posts/{foodListing}/edit', [FoodListingController::class, 'edit'])
+        ->name('my-food-posts.edit');
+
+    Route::put('/my-food-posts/{foodListing}', [FoodListingController::class, 'update'])
+        ->name('my-food-posts.update');
+
+    Route::delete('/my-food-posts/{foodListing}', [FoodListingController::class, 'destroy'])
+        ->name('my-food-posts.destroy');
 
     // Incoming Claims
     Route::get('/incoming-claims', [\App\Http\Controllers\IncomingClaimController::class, 'index'])

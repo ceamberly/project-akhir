@@ -8,9 +8,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -19,14 +17,8 @@
             color: #193b2b;
         }
 
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        button {
-            font-family: inherit;
-        }
+        a { text-decoration: none; color: inherit; }
+        button { font-family: inherit; }
 
         .fr-layout {
             min-height: 100vh;
@@ -63,16 +55,8 @@
             font-weight: bold;
         }
 
-        .fr-brand-name {
-            font-size: 20px;
-            font-weight: 700;
-        }
-
-        .fr-brand-sub {
-            font-size: 11px;
-            color: #b7d1c0;
-            margin-top: 4px;
-        }
+        .fr-brand-name { font-size: 20px; font-weight: 700; }
+        .fr-brand-sub { font-size: 11px; color: #b7d1c0; margin-top: 4px; }
 
         .fr-menu-label {
             font-size: 10px;
@@ -93,9 +77,7 @@
             transition: .2s;
         }
 
-        .fr-nav:hover {
-            background: #28563f;
-        }
+        .fr-nav:hover { background: #28563f; }
 
         .fr-nav.active {
             background: #2b5942;
@@ -107,6 +89,7 @@
             width: 20px;
             text-align: center;
             font-size: 17px;
+            flex-shrink: 0;
         }
 
         .fr-review-count {
@@ -132,10 +115,7 @@
         }
 
         /* MAIN */
-        .fr-main {
-            flex: 1;
-            min-width: 0;
-        }
+        .fr-main { flex: 1; min-width: 0; }
 
         .fr-topbar {
             height: 88px;
@@ -147,16 +127,9 @@
             padding: 0 38px;
         }
 
-        .fr-breadcrumb {
-            font-size: 13px;
-            color: #77857b;
-        }
+        .fr-breadcrumb { font-size: 13px; color: #77857b; }
 
-        .fr-user {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+        .fr-user { display: flex; align-items: center; gap: 12px; }
 
         .fr-avatar {
             width: 43px;
@@ -170,17 +143,8 @@
             font-weight: bold;
         }
 
-        .fr-user-name {
-            font-weight: bold;
-            font-size: 13px;
-            color: #203c2c;
-        }
-
-        .fr-user-sub {
-            font-size: 11px;
-            color: #859087;
-            margin-top: 5px;
-        }
+        .fr-user-name { font-weight: bold; font-size: 13px; color: #203c2c; }
+        .fr-user-sub { font-size: 11px; color: #859087; margin-top: 5px; }
 
         .fr-content {
             max-width: 1450px;
@@ -210,11 +174,7 @@
             color: #193e2b;
         }
 
-        .fr-subtitle {
-            color: #758078;
-            font-size: 14px;
-            margin-top: 13px;
-        }
+        .fr-subtitle { color: #758078; font-size: 14px; margin-top: 13px; }
 
         .fr-date {
             background: white;
@@ -252,12 +212,9 @@
             line-height: 1.7;
         }
 
-        .fr-banner-icon {
-            font-size: 45px;
-            flex-shrink: 0;
-        }
+        .fr-banner-icon { font-size: 45px; flex-shrink: 0; }
 
-        /* FLASH */
+        /* ALERT */
         .fr-alert {
             padding: 15px 18px;
             border-radius: 12px;
@@ -265,15 +222,8 @@
             font-size: 14px;
         }
 
-        .fr-alert-success {
-            background: #dcfce7;
-            color: #166534;
-        }
-
-        .fr-alert-error {
-            background: #fee2e2;
-            color: #991b1b;
-        }
+        .fr-alert-success { background: #dcfce7; color: #166534; }
+        .fr-alert-error { background: #fee2e2; color: #991b1b; }
 
         /* STATISTICS */
         .fr-section-title {
@@ -304,10 +254,7 @@
             gap: 10px;
         }
 
-        .fr-stat-label {
-            color: #78847a;
-            font-size: 12px;
-        }
+        .fr-stat-label { color: #78847a; font-size: 12px; }
 
         .fr-stat-icon {
             width: 36px;
@@ -328,11 +275,7 @@
             color: #244631;
         }
 
-        .fr-stat-desc {
-            font-size: 11px;
-            color: #89938b;
-            margin-top: 8px;
-        }
+        .fr-stat-desc { font-size: 11px; color: #89938b; margin-top: 8px; }
 
         /* PANEL */
         .fr-panel {
@@ -351,17 +294,9 @@
             margin-bottom: 6px;
         }
 
-        .fr-panel-heading h3 {
-            font-size: 17px;
-            margin: 0;
-            color: #234632;
-        }
+        .fr-panel-heading h3 { font-size: 17px; margin: 0; color: #234632; }
 
-        .fr-panel-subtitle {
-            font-size: 12px;
-            color: #8a948d;
-            margin-top: 8px;
-        }
+        .fr-panel-subtitle { font-size: 12px; color: #8a948d; margin-top: 8px; }
 
         .fr-request {
             display: flex;
@@ -372,9 +307,7 @@
             border-top: 1px solid #edf0ec;
         }
 
-        .fr-request-info {
-            min-width: 0;
-        }
+        .fr-request-info { min-width: 0; }
 
         .fr-request-food {
             font-size: 16px;
@@ -383,11 +316,7 @@
             margin-bottom: 8px;
         }
 
-        .fr-request-meta {
-            font-size: 13px;
-            color: #758178;
-            line-height: 1.9;
-        }
+        .fr-request-meta { font-size: 13px; color: #758178; line-height: 1.9; }
 
         .fr-pending {
             display: inline-block;
@@ -417,20 +346,9 @@
             transition: .2s;
         }
 
-        .fr-btn:hover {
-            opacity: .85;
-            transform: translateY(-1px);
-        }
-
-        .fr-btn-approve {
-            background: #277547;
-            color: white;
-        }
-
-        .fr-btn-reject {
-            background: #fff0f0;
-            color: #b93636;
-        }
+        .fr-btn:hover { opacity: .85; transform: translateY(-1px); }
+        .fr-btn-approve { background: #277547; color: white; }
+        .fr-btn-reject { background: #fff0f0; color: #b93636; }
 
         .fr-empty {
             text-align: center;
@@ -438,16 +356,8 @@
             border-top: 1px solid #edf0ec;
         }
 
-        .fr-empty-icon {
-            font-size: 28px;
-            margin-bottom: 10px;
-        }
-
-        .fr-empty-title {
-            font-weight: bold;
-            font-size: 14px;
-            color: #43594a;
-        }
+        .fr-empty-icon { font-size: 28px; margin-bottom: 10px; }
+        .fr-empty-title { font-weight: bold; font-size: 14px; color: #43594a; }
 
         .fr-empty-text {
             color: #8a948d;
@@ -473,10 +383,7 @@
             transition: .2s;
         }
 
-        .fr-quick-card:hover {
-            transform: translateY(-2px);
-            border-color: #b9d4b2;
-        }
+        .fr-quick-card:hover { transform: translateY(-2px); border-color: #b9d4b2; }
 
         .fr-quick-icon {
             width: 38px;
@@ -490,11 +397,7 @@
             margin-bottom: 15px;
         }
 
-        .fr-quick-card h3 {
-            margin: 0;
-            font-size: 14px;
-            color: #294a34;
-        }
+        .fr-quick-card h3 { margin: 0; font-size: 14px; color: #294a34; }
 
         .fr-quick-card p {
             margin: 9px 0 0;
@@ -503,51 +406,21 @@
             line-height: 1.6;
         }
 
-        .fr-footer {
-            margin-top: 40px;
-            text-align: center;
-            color: #98a198;
-            font-size: 11px;
-        }
+        .fr-footer { margin-top: 40px; text-align: center; color: #98a198; font-size: 11px; }
 
         /* RESPONSIVE */
         @media (max-width: 1000px) {
-            .fr-sidebar {
-                width: 215px;
-            }
-
-            .fr-content {
-                padding: 30px 25px;
-            }
-
-            .fr-topbar {
-                padding: 0 25px;
-            }
-
-            .fr-stats,
-            .fr-quick-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
+            .fr-sidebar { width: 215px; }
+            .fr-content { padding: 30px 25px; }
+            .fr-topbar { padding: 0 25px; }
+            .fr-stats, .fr-quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
 
         @media (max-width: 700px) {
-            .fr-layout {
-                display: block;
-            }
-
-            .fr-sidebar {
-                width: 100%;
-                min-height: auto;
-                padding: 17px 15px;
-            }
-
-            .fr-brand {
-                margin: 0 8px 20px;
-            }
-
-            .fr-menu-label {
-                margin-top: 15px;
-            }
+            .fr-layout { display: block; }
+            .fr-sidebar { width: 100%; min-height: auto; padding: 17px 15px; }
+            .fr-brand { margin: 0 8px 20px; }
+            .fr-menu-label { margin-top: 15px; }
 
             .fr-sidebar nav {
                 display: grid;
@@ -555,83 +428,25 @@
                 gap: 5px;
             }
 
-            .fr-nav {
-                margin: 0;
-                padding: 12px 10px;
-                font-size: 12px;
-            }
+            .fr-nav { margin: 0; padding: 12px 10px; font-size: 12px; }
+            .fr-account-label { margin-top: 20px; }
+            .fr-topbar { height: 70px; padding: 0 17px; }
+            .fr-content { padding: 25px 16px 40px; }
+            .fr-heading { font-size: 27px; }
+            .fr-heading-row { flex-direction: column; }
+            .fr-date { padding: 10px 13px; }
+            .fr-banner { padding: 25px 20px; border-radius: 17px; }
+            .fr-banner h2 { font-size: 18px; }
+            .fr-banner p { font-size: 12px; }
+            .fr-banner-icon { font-size: 34px; }
 
-            .fr-account-label {
-                margin-top: 20px;
-            }
-
-            .fr-topbar {
-                height: 70px;
-                padding: 0 17px;
-            }
-
-            .fr-content {
-                padding: 25px 16px 40px;
-            }
-
-            .fr-heading {
-                font-size: 27px;
-            }
-
-            .fr-heading-row {
-                flex-direction: column;
-            }
-
-            .fr-date {
-                padding: 10px 13px;
-            }
-
-            .fr-banner {
-                padding: 25px 20px;
-                border-radius: 17px;
-            }
-
-            .fr-banner h2 {
-                font-size: 18px;
-            }
-
-            .fr-banner p {
-                font-size: 12px;
-            }
-
-            .fr-banner-icon {
-                font-size: 34px;
-            }
-
-            .fr-stats,
-            .fr-quick-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .fr-stat-card {
-                min-height: 130px;
-            }
-
-            .fr-panel {
-                padding: 18px;
-            }
-
-            .fr-request {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .fr-actions {
-                width: 100%;
-            }
-
-            .fr-actions form {
-                flex: 1;
-            }
-
-            .fr-btn {
-                width: 100%;
-            }
+            .fr-stats, .fr-quick-grid { grid-template-columns: 1fr; }
+            .fr-stat-card { min-height: 130px; }
+            .fr-panel { padding: 18px; }
+            .fr-request { align-items: flex-start; flex-direction: column; }
+            .fr-actions { width: 100%; }
+            .fr-actions form { flex: 1; }
+            .fr-btn { width: 100%; }
         }
     </style>
 </head>
@@ -643,8 +458,6 @@
     $name = $user->name ?? 'Pengguna';
     $initial = strtoupper(substr($name, 0, 1));
 
-    // Semua akun memiliki hak posting dan claim.
-    // Request hanya milik makanan yang diposting user ini.
     $incomingClaimsCount = $incomingClaims->count();
 
     $availableFoodCount = \App\Models\FoodListing::where('status', 'available')
@@ -689,6 +502,13 @@
                 Food Listings
             </a>
 
+            <!-- MY FOOD POSTS: MENU BARU -->
+            <a href="{{ route('my-food-posts.index') }}"
+               class="fr-nav {{ request()->routeIs('my-food-posts.*') ? 'active' : '' }}">
+                <span class="fr-nav-icon">✎</span>
+                My Food Posts
+            </a>
+
             <a href="{{ route('my-claims.index') }}"
                class="fr-nav {{ request()->routeIs('my-claims.*') ? 'active' : '' }}">
                 <span class="fr-nav-icon">⇄</span>
@@ -705,8 +525,7 @@
                 @endif
             </a>
 
-            <a href="{{ route('dashboard') }}#impact"
-               class="fr-nav">
+            <a href="{{ route('dashboard') }}#impact" class="fr-nav">
                 <span class="fr-nav-icon">♡</span>
                 Impact
             </a>
@@ -737,9 +556,7 @@
 
         <!-- TOPBAR -->
         <header class="fr-topbar">
-            <div class="fr-breadcrumb">
-                FoodRescue / Overview
-            </div>
+            <div class="fr-breadcrumb">FoodRescue / Overview</div>
 
             <div class="fr-user">
                 <div class="fr-avatar">{{ $initial }}</div>
@@ -774,16 +591,11 @@
             @endif
 
             <!-- WELCOME -->
-            <div class="fr-welcome-label">
-                YOUR FOODRESCUE SPACE
-            </div>
+            <div class="fr-welcome-label">YOUR FOODRESCUE SPACE</div>
 
             <div class="fr-heading-row">
                 <div>
-                    <h1 class="fr-heading">
-                        Good day, {{ $name }}.
-                    </h1>
-
+                    <h1 class="fr-heading">Good day, {{ $name }}.</h1>
                     <div class="fr-subtitle">
                         Discover available food and make a difference today.
                     </div>
@@ -803,7 +615,6 @@
                         and help reduce food waste in your community.
                     </p>
                 </div>
-
                 <div class="fr-banner-icon">🍃</div>
             </section>
 
@@ -817,14 +628,8 @@
                         <div class="fr-stat-label">Available Food</div>
                         <div class="fr-stat-icon">♧</div>
                     </div>
-
-                    <div class="fr-stat-number">
-                        {{ $availableFoodCount }}
-                    </div>
-
-                    <div class="fr-stat-desc">
-                        Food currently available to claim
-                    </div>
+                    <div class="fr-stat-number">{{ $availableFoodCount }}</div>
+                    <div class="fr-stat-desc">Food currently available to claim</div>
                 </div>
 
                 <div class="fr-stat-card">
@@ -832,14 +637,8 @@
                         <div class="fr-stat-label">My Claims</div>
                         <div class="fr-stat-icon">⇄</div>
                     </div>
-
-                    <div class="fr-stat-number">
-                        {{ $myClaimsCount }}
-                    </div>
-
-                    <div class="fr-stat-desc">
-                        Your food claim activity
-                    </div>
+                    <div class="fr-stat-number">{{ $myClaimsCount }}</div>
+                    <div class="fr-stat-desc">Your food claim activity</div>
                 </div>
 
                 <div class="fr-stat-card">
@@ -847,14 +646,8 @@
                         <div class="fr-stat-label">My Food Posts</div>
                         <div class="fr-stat-icon">♡</div>
                     </div>
-
-                    <div class="fr-stat-number">
-                        {{ $myFoodPostsCount }}
-                    </div>
-
-                    <div class="fr-stat-desc">
-                        Food you've shared with the community
-                    </div>
+                    <div class="fr-stat-number">{{ $myFoodPostsCount }}</div>
+                    <div class="fr-stat-desc">Food you've shared with the community</div>
                 </div>
 
             </div>
@@ -870,9 +663,7 @@
                             {{ $incomingClaimsCount }} Pending
                         </span>
                     @else
-                        <span style="font-size:12px;color:#89938b;">
-                            0 Pending
-                        </span>
+                        <span style="font-size:12px;color:#89938b;">0 Pending</span>
                     @endif
                 </div>
 
@@ -883,9 +674,7 @@
                 @forelse ($incomingClaims as $claim)
 
                     <div class="fr-request">
-
                         <div class="fr-request-info">
-
                             <div class="fr-request-food">
                                 {{ $claim->foodListing->name ?? 'Food listing' }}
                             </div>
@@ -894,11 +683,9 @@
                                 Requested by:
                                 <strong>{{ $claim->user->name ?? 'Unknown user' }}</strong>
                                 <br>
-
                                 Quantity:
                                 <strong>{{ $claim->quantity }}</strong>
                                 <br>
-
                                 Status:
                                 <span class="fr-pending">Pending Approval</span>
                             </div>
@@ -908,48 +695,34 @@
                                     Note: {{ $claim->notes }}
                                 </div>
                             @endif
-
                         </div>
 
                         <div class="fr-actions">
 
-                            <!-- APPROVE -->
-                            <form method="POST"
-                                  action="{{ route('incoming-claims.approve', $claim) }}">
+                            <form method="POST" action="{{ route('incoming-claims.approve', $claim) }}">
                                 @csrf
                                 @method('PATCH')
-
-                                <button type="submit"
-                                        class="fr-btn fr-btn-approve">
+                                <button type="submit" class="fr-btn fr-btn-approve">
                                     ✓ Approve
                                 </button>
                             </form>
 
-                            <!-- REJECT -->
-                            <form method="POST"
-                                  action="{{ route('incoming-claims.reject', $claim) }}">
+                            <form method="POST" action="{{ route('incoming-claims.reject', $claim) }}">
                                 @csrf
                                 @method('PATCH')
-
-                                <button type="submit"
-                                        class="fr-btn fr-btn-reject">
+                                <button type="submit" class="fr-btn fr-btn-reject">
                                     ✕ Reject
                                 </button>
                             </form>
 
                         </div>
-
                     </div>
 
                 @empty
 
                     <div class="fr-empty">
                         <div class="fr-empty-icon">📭</div>
-
-                        <div class="fr-empty-title">
-                            No pending requests
-                        </div>
-
+                        <div class="fr-empty-title">No pending requests</div>
                         <div class="fr-empty-text">
                             When someone requests food you've posted,
                             their request will appear here automatically.
@@ -965,22 +738,19 @@
 
             <div class="fr-quick-grid">
 
-                <a href="{{ route('food-listings.index') }}"
-                   class="fr-quick-card">
+                <a href="{{ route('food-listings.index') }}" class="fr-quick-card">
                     <div class="fr-quick-icon">♧</div>
                     <h3>Explore Food</h3>
                     <p>Find available food and claim what you need.</p>
                 </a>
 
-                <a href="{{ route('my-claims.index') }}"
-                   class="fr-quick-card">
+                <a href="{{ route('my-claims.index') }}" class="fr-quick-card">
                     <div class="fr-quick-icon">⇄</div>
                     <h3>My Claims</h3>
                     <p>Track your requests and their current status.</p>
                 </a>
 
-                <a href="{{ route('food-listings.create') }}"
-                   class="fr-quick-card">
+                <a href="{{ route('food-listings.create') }}" class="fr-quick-card">
                     <div class="fr-quick-icon">＋</div>
                     <h3>Share Food</h3>
                     <p>Post surplus food for someone in your community.</p>
@@ -990,7 +760,6 @@
 
             <!-- IMPACT -->
             <section class="fr-panel" id="impact">
-
                 <div class="fr-panel-heading">
                     <h3>Your Community Impact</h3>
                 </div>
@@ -999,14 +768,8 @@
                     Your approved food claims from the food you've shared.
                 </div>
 
-                <div class="fr-stat-number">
-                    {{ $approvedClaimsCount }}
-                </div>
-
-                <div class="fr-stat-desc">
-                    Approved requests for your food posts
-                </div>
-
+                <div class="fr-stat-number">{{ $approvedClaimsCount }}</div>
+                <div class="fr-stat-desc">Approved requests for your food posts</div>
             </section>
 
             <footer class="fr-footer">
